@@ -1,41 +1,66 @@
 const COUNTRIES_URL =
   'https://raw.githubusercontent.com/mledoze/countries/master/countries.json';
+const POPULATION_URL =
+  'https://countriesnow.space/api/v0.1/countries/population';
 const FLAG_BASE_URL = 'https://flagcdn.com/w320';
 
 let cachedCountries = null;
 
-/**
- * Helper: flag URL banata hai (lowercase cca2 code se)
- */
 export function getFlagUrl(cca2) {
   if (!cca2) return '';
   return `${FLAG_BASE_URL}/${cca2.toLowerCase()}.png`;
 }
 
-/**
- * Saari countries fetch karta hai (async/await + try/catch)
- * @param {boolean} forceRefresh - true ho toh cache bypass karke fresh fetch karega
- */
 export async function fetchAllCountries(forceRefresh = false) {
   if (cachedCountries && !forceRefresh) {
     return cachedCountries;
   }
 
   try {
-    const response = await fetch(COUNTRIES_URL);
+    const [countriesRes, popRes] = await Promise.all([
+      fetch(COUNTRIES_URL),
+      fetch(POPULATION_URL),
+    ]);
 
-    if (!response.ok) {
-      throw new Error(`HTTP Error: ${response.status} (${response.statusText})`);
+    if (!countriesRes.ok) {
+      throw new Error(`Countries API Error: ${countriesRes.status}`);
     }
 
-    const data = await response.json();
+    const countriesData = await countriesRes.json();
 
-    if (!Array.isArray(data)) {
-      throw new Error('Invalid data format received from API.');
+    if (!Array.isArray(countriesData)) {
+      throw new Error('Invalid data format received from Countries API.');
     }
 
-    cachedCountries = data;
-    return data;
+    // Build population lookup map (country name -> latest value)
+    const popMap = new Map();
+    if (popRes.ok) {
+      const popJson = await popRes.json();
+      if (Array.isArray(popJson?.data)) {
+        popJson.data.forEach((item) => {
+          const counts = item.populationCounts;
+          if (Array.isArray(counts) && counts.length > 0) {
+            const latest = counts[counts.length - 1];
+            popMap.set(item.country.trim().toLowerCase(), latest.value);
+          }
+        });
+      }
+    }
+
+    // Merge population into each country object
+    cachedCountries = countriesData.map((country) => {
+      const commonName = country.name?.common?.trim().toLowerCase() || '';
+      const officialName = country.name?.official?.trim().toLowerCase() || '';
+      const population =
+        popMap.get(commonName) ?? popMap.get(officialName) ?? null;
+
+      return {
+        ...country,
+        population,
+      };
+    });
+
+    return cachedCountries;
   } catch (error) {
     console.error('Failed to fetch countries:', error);
     throw new Error(

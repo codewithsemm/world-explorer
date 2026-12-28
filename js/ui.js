@@ -34,9 +34,10 @@ export function renderSkeletons(container, count = 8) {
 export function showStatus(statusEl, { title, message, isError = false }) {
   statusEl.classList.remove('hidden');
   statusEl.innerHTML = `
-    <div class="mx-auto max-w-md rounded-2xl border p-8 ${isError
-      ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300'
-      : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+    <div class="mx-auto max-w-md rounded-2xl border p-8 ${
+      isError
+        ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300'
+        : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
     }">
       <p class="mb-2 text-4xl">${isError ? '⚠️' : '🔍'}</p>
       <h3 class="mb-1 text-lg font-bold">${title}</h3>
@@ -62,9 +63,10 @@ export function renderCountries(
     .map((country) => {
       const code = country.cca3;
       const name = country.name?.common || 'Unknown';
-      const capital = Array.isArray(country.capital) && country.capital.length > 0
-        ? country.capital[0]
-        : 'N/A';
+      const capital =
+        Array.isArray(country.capital) && country.capital.length > 0
+          ? country.capital[0]
+          : 'N/A';
       const population = formatNumber(country.population);
       const region = country.region || 'N/A';
       const isFav = favorites.includes(code);
@@ -99,28 +101,30 @@ export function renderCountries(
             <div>
               <h2 class="mb-3 text-lg font-bold text-slate-900 dark:text-white">${name}</h2>
               <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
-                <li><span class="font-semibold text-slate-900 dark:text-slate-100">Area:</span> ${formatNumber(country.area)} km²</li>
+                <li><span class="font-semibold text-slate-900 dark:text-slate-100">Population:</span> ${population}</li>
                 <li><span class="font-semibold text-slate-900 dark:text-slate-100">Region:</span> ${region}</li>
                 <li><span class="font-semibold text-slate-900 dark:text-slate-100">Capital:</span> ${capital}</li>
               </ul>
             </div>
 
-            ${isFavoritesView
-          ? `
+            ${
+              isFavoritesView
+                ? `
                 <button
                   type="button"
                   data-action="toggle-compare"
                   data-code="${code}"
-                  class="mt-4 w-full rounded-lg border px-3 py-2 text-xs font-semibold transition ${isCompared
-            ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
-            : 'border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-          }"
+                  class="mt-4 w-full rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                    isCompared
+                      ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+                      : 'border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                  }"
                 >
                   ${isCompared ? '✓ Selected for Compare' : '+ Select to Compare'}
                 </button>
               `
-          : ''
-        }
+                : ''
+            }
           </div>
         </article>
       `;
@@ -134,14 +138,15 @@ export function renderCountries(
 export function renderCountryDetail(modalContentEl, country, allCountries, isFav) {
   const name = country.name?.common || 'Unknown';
   const officialName = country.name?.official || name;
-  const capital = Array.isArray(country.capital) && country.capital.length > 0
-    ? country.capital.join(', ')
-    : 'N/A';
+  const capital =
+    Array.isArray(country.capital) && country.capital.length > 0
+      ? country.capital.join(', ')
+      : 'N/A';
 
   const currencies = country.currencies
     ? Object.values(country.currencies)
-      .map((c) => `${c.name}${c.symbol ? ` (${c.symbol})` : ''}`)
-      .join(', ')
+        .map((c) => `${c.name}${c.symbol ? ` (${c.symbol})` : ''}`)
+        .join(', ')
     : 'N/A';
 
   const languages = country.languages
@@ -152,10 +157,10 @@ export function renderCountryDetail(modalContentEl, country, allCountries, isFav
   const bordersHtml =
     borderCodes.length > 0
       ? borderCodes
-        .map((code) => {
-          const neighbor = allCountries.find((c) => c.cca3 === code);
-          const label = neighbor ? neighbor.name.common : code;
-          return `
+          .map((code) => {
+            const neighbor = allCountries.find((c) => c.cca3 === code);
+            const label = neighbor ? neighbor.name.common : code;
+            return `
               <button
                 type="button"
                 data-action="open-border"
@@ -165,8 +170,8 @@ export function renderCountryDetail(modalContentEl, country, allCountries, isFav
                 ${label}
               </button>
             `;
-        })
-        .join('')
+          })
+          .join('')
       : '<span class="text-sm text-slate-500 dark:text-slate-400">No bordering countries</span>';
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`;
@@ -190,7 +195,11 @@ export function renderCountryDetail(modalContentEl, country, allCountries, isFav
         <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
           <li><strong>Capital:</strong> ${capital}</li>
           <li><strong>Region:</strong> ${country.region || 'N/A'}${country.subregion ? ` (${country.subregion})` : ''}</li>
-          ${country.population ? `<li><strong>Population:</strong> ${formatNumber(country.population)}</li>` : ''}
+          ${
+            country.population
+              ? `<li><strong>Population:</strong> ${formatNumber(country.population)}</li>`
+              : ''
+          }
           <li><strong>Area:</strong> ${formatNumber(country.area)} km²</li>
           <li><strong>Currencies:</strong> ${currencies}</li>
           <li><strong>Languages:</strong> ${languages}</li>
@@ -206,10 +215,11 @@ export function renderCountryDetail(modalContentEl, country, allCountries, isFav
             type="button"
             data-action="modal-toggle-favorite"
             data-code="${country.cca3}"
-            class="rounded-lg border px-4 py-2 text-sm font-semibold transition ${isFav
-      ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300'
-      : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700'
-    }"
+            class="rounded-lg border px-4 py-2 text-sm font-semibold transition ${
+              isFav
+                ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300'
+                : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700'
+            }"
           >
             ${isFav ? '❤️ Remove Favorite' : '🤍 Add to Favorites'}
           </button>
@@ -273,16 +283,16 @@ export function renderCompareModal(compareContentEl, countryA, countryB) {
         </thead>
         <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
           ${rows
-      .map(
-        ([label, getter]) => `
+            .map(
+              ([label, getter]) => `
               <tr>
                 <td class="py-3 pr-4 font-semibold text-slate-700 dark:text-slate-300">${label}</td>
                 <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${getter(countryA)}</td>
                 <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${getter(countryB)}</td>
               </tr>
             `
-      )
-      .join('')}
+            )
+            .join('')}
         </tbody>
       </table>
     </div>
