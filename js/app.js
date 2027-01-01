@@ -64,17 +64,18 @@ function updateFavoritesBadge() {
 }
 
 function updateNavStyles() {
-  const activeClasses = ['bg-blue-600', 'text-white', 'hover:bg-blue-700'];
+  const activeClasses = ['bg-cyan-600', 'text-white', 'shadow-sm', 'shadow-cyan-600/20', 'hover:bg-cyan-500'];
   const inactiveClasses = [
     'border',
-    'border-slate-200',
-    'bg-white',
+    'border-slate-200/80',
+    'bg-white/80',
     'text-slate-700',
-    'hover:bg-slate-100',
-    'dark:border-slate-700',
-    'dark:bg-slate-800',
+    'hover:border-cyan-500/40',
+    'hover:bg-white',
+    'dark:border-white/10',
+    'dark:bg-white/5',
     'dark:text-slate-200',
-    'dark:hover:bg-slate-700',
+    'dark:hover:bg-white/10',
   ];
 
   if (isFavoritesView) {
@@ -153,9 +154,8 @@ function applyFiltersAndRender() {
   }
 
   hideStatus(statusMessageEl);
-  resultsCountEl.textContent = `Showing ${filtered.length} ${
-    filtered.length === 1 ? 'country' : 'countries'
-  }${isFavoritesView ? ' in Favorites' : ''}`;
+  resultsCountEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'country' : 'countries'
+    }${isFavoritesView ? ' in Favorites' : ''}`;
 
   renderCountries(countriesGridEl, filtered, {
     favorites,

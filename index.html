@@ -7,52 +7,84 @@
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <title>World Explorer | Discover Countries Around the Globe</title>
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
     <!-- Tailwind Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        display: ['"Outfit"', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
         };
     </script>
 
     <!-- Custom CSS & Animations -->
     <link rel="stylesheet" href="./src/style.css" />
+    <style>
+        .bg-atlas {
+            background-image:
+                radial-gradient(at 10% 0%, rgba(6, 182, 212, 0.14) 0px, transparent 45%),
+                radial-gradient(at 90% 10%, rgba(99, 102, 241, 0.12) 0px, transparent 45%);
+        }
+        .dark .bg-atlas {
+            background-image:
+                radial-gradient(at 15% 0%, rgba(6, 182, 212, 0.16) 0px, transparent 50%),
+                radial-gradient(at 85% 5%, rgba(99, 102, 241, 0.15) 0px, transparent 45%);
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
 </head>
 
 <body
-    class="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+    class="bg-atlas min-h-screen bg-[#F4F6FA] font-sans text-slate-900 antialiased transition-colors duration-300 dark:bg-[#070B14] dark:text-slate-100">
 
     <!-- Header / Navbar -->
     <header
-        class="sticky top-0 z-30 border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+        class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl dark:border-white/10 dark:bg-[#0B1120]/75">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
             <!-- Brand -->
             <button id="home-btn" type="button" aria-label="WorldExplorer Home"
-                class="flex items-center transition hover:opacity-80">
-                <img src="./assets/logo.svg" alt="WorldExplorer Logo" class="h-11 w-auto object-contain sm:h-16" />
+                class="flex items-center transition hover:opacity-85">
+                <img src="./assets/logo.svg" alt="WorldExplorer Logo" class="h-10 w-auto object-contain sm:h-12" />
             </button>
+
             <!-- Navigation & Theme Controls -->
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-2 sm:gap-2.5">
                 <button id="nav-all" type="button"
-                    class="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-blue-700">
+                    class="rounded-xl bg-cyan-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm shadow-cyan-600/20 transition hover:bg-cyan-500">
                     All Countries
                 </button>
 
                 <button id="nav-favorites" type="button"
-                    class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+                    class="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-2 text-sm font-semibold text-slate-700 backdrop-blur-sm transition hover:border-cyan-500/40 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10">
                     <span>❤️</span>
                     <span class="hidden sm:inline">Favorites</span>
                     <span id="favorites-count"
-                        class="rounded-full bg-slate-200 px-1.5 py-0.5 text-xs font-semibold text-slate-800 dark:bg-slate-700 dark:text-slate-100">0</span>
+                        class="tabular-nums rounded-full bg-slate-200/90 px-2 py-0.5 text-xs font-bold text-slate-800 dark:bg-white/10 dark:text-cyan-300">0</span>
                 </button>
 
                 <button id="refresh-btn" type="button" title="Refresh data from API" aria-label="Refresh countries data"
-                    class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+                    class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-sm text-slate-700 backdrop-blur-sm transition hover:border-cyan-500/40 hover:bg-white active:scale-95 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10">
                     🔄
                 </button>
 
                 <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
-                    class="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+                    class="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-100/90 px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200/80 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10">
                     <span id="theme-icon">🌙</span>
                     <span id="theme-label" class="hidden md:inline">Dark</span>
                 </button>
@@ -63,22 +95,38 @@
     <!-- Main Content -->
     <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
 
-        <!-- Search, Filter & Sort Controls -->
-        <section id="controls-bar" class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Compact Spotlight Hero -->
+        <section class="mb-7 text-center sm:text-left">
+            <span
+                class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold tracking-wide text-cyan-700 dark:text-cyan-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-cyan-500"></span>
+                Interactive Global Atlas
+            </span>
+            <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+                Explore the <span class="bg-gradient-to-r from-cyan-500 to-indigo-500 bg-clip-text text-transparent">World</span>
+            </h1>
+            <p class="mt-1.5 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-400">
+                Browse ~250 countries, filter by region, compare stats side-by-side, and save your favorites.
+            </p>
+        </section>
+
+        <!-- Search, Filter & Sort Controls (Frosted Bar) -->
+        <section id="controls-bar"
+            class="mb-8 flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white/75 p-3 shadow-sm backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-[#0E1526]/75">
             <!-- Search Input (Debounced in JS) -->
             <div class="relative w-full lg:max-w-md">
-                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                     🔍
                 </span>
                 <input id="search-input" type="text" placeholder="Search by country name..."
-                    class="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder-slate-400" />
+                    class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-11 pr-4 text-sm font-medium outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-white/10 dark:bg-slate-900/90 dark:text-white dark:placeholder-slate-400" />
             </div>
 
             <!-- Region Filter & Sort Dropdown -->
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <select id="region-filter" aria-label="Filter by region"
-                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 sm:w-48 dark:border-slate-800 dark:bg-slate-900 dark:text-white">
-                    <option value="all">All Regions</option>
+                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 sm:w-48 dark:border-white/10 dark:bg-slate-900/90 dark:text-slate-100">
+                    <option value="all">🌍 All Regions</option>
                     <option value="Africa">Africa</option>
                     <option value="Americas">Americas</option>
                     <option value="Asia">Asia</option>
@@ -87,7 +135,7 @@
                 </select>
 
                 <select id="sort-filter" aria-label="Sort countries"
-                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 sm:w-52 dark:border-slate-800 dark:bg-slate-900 dark:text-white">
+                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 sm:w-52 dark:border-white/10 dark:bg-slate-900/90 dark:text-slate-100">
                     <option value="default">Sort: Default (A–Z)</option>
                     <option value="pop-desc">Population: High to Low</option>
                     <option value="pop-asc">Population: Low to High</option>
@@ -99,12 +147,12 @@
 
         <!-- Results Count / Compare Action Bar -->
         <div id="info-bar"
-            class="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-400">
+            class="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm font-medium text-slate-600 dark:text-slate-400">
             <p id="results-count">Loading countries...</p>
 
             <!-- Only visible in Favorites view when 2 countries are selected -->
             <button id="compare-btn" type="button"
-                class="hidden items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                class="hidden items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-cyan-600/20 transition hover:brightness-110">
                 ⚖️ Compare Selected (<span id="compare-count">0</span>/2)
             </button>
         </div>
@@ -117,21 +165,21 @@
         </section>
 
     </main>
+
     <!-- Footer -->
-    <footer class="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <footer class="mt-20 border-t border-slate-200/70 bg-white/60 backdrop-blur-md dark:border-white/10 dark:bg-[#0B1120]/60">
         <div
             class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
             <p>
-                © 2026 <span class="font-semibold text-slate-900 dark:text-white">WorldExplorer</span>. Built with
-                Vanilla JS & Tailwind CSS.
+                © 2026 <span class="font-display font-bold text-slate-900 dark:text-white">WorldExplorer</span> · Vanilla JS & Tailwind CSS
             </p>
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-5 font-medium">
                 <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener noreferrer"
-                    class="transition hover:text-blue-600 dark:hover:text-blue-400">
+                    class="transition hover:text-cyan-600 dark:hover:text-cyan-400">
                     Countries Data
                 </a>
                 <a href="https://flagcdn.com" target="_blank" rel="noopener noreferrer"
-                    class="transition hover:text-blue-600 dark:hover:text-blue-400">
+                    class="transition hover:text-cyan-600 dark:hover:text-cyan-400">
                     FlagCDN
                 </a>
             </div>
@@ -140,12 +188,12 @@
 
     <!-- Country Detail Modal -->
     <div id="country-modal"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-md" role="dialog"
         aria-modal="true">
         <div
-            class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
+            class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#0E1526]">
             <button id="modal-close" type="button" aria-label="Close modal"
-                class="absolute right-4 top-4 rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-white/10 dark:bg-slate-800/90 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                 ✕
             </button>
             <div id="modal-content"></div>
@@ -154,14 +202,14 @@
 
     <!-- Compare Modal (Side-by-side 2 Favorites) -->
     <div id="compare-modal"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-md" role="dialog"
         aria-modal="true">
         <div
-            class="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
-            <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white">⚖️ Compare Countries</h2>
+            class="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#0E1526]">
+            <div class="mb-5 flex items-center justify-between border-b border-slate-200 pb-4 dark:border-white/10">
+                <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">⚖️ Compare Countries</h2>
                 <button id="compare-modal-close" type="button" aria-label="Close compare modal"
-                    class="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
+                    class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-white/10 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                     ✕
                 </button>
             </div>

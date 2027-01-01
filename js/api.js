@@ -4,12 +4,17 @@ const POPULATION_URL =
   'https://countriesnow.space/api/v0.1/countries/population';
 const FLAG_BASE_URL = 'https://flagcdn.com/w320';
 
+// In-memory cache. Ek baar data fetch hone ke baad yeh yahin save ho jata hai, taaki baar-baar same API call na karni pade.
 let cachedCountries = null;
 
+
+// Code ko lowercase ("in") karke FlagCDN ka image URL banata hai: [https://flagcdn.com/w320/in.png](https://flagcdn.com/w320/in.png)
 export function getFlagUrl(cca2) {
   if (!cca2) return '';
   return `${FLAG_BASE_URL}/${cca2.toLowerCase()}.png`;
 }
+
+
 
 export async function fetchAllCountries(forceRefresh = false) {
   if (cachedCountries && !forceRefresh) {
